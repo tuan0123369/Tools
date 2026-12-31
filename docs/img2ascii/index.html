@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="vi">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Img2Ascii · Tools</title
+  ><link rel="stylesheet" href="../base.css" />
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="../index.html"
+          ><svg
+            viewBox="0 0 40 40"
+            fill="none"
+            stroke="#211f3b"
+            stroke-width="2.4"
+          >
+            <rect x="2" y="2" width="36" height="36" rx="11" fill="#7757ff" />
+            <path d="M9 16h22v13H9z" fill="#ffdf73" />
+            <path d="M15 16v-5h10v5M9 21h22" />
+            <rect x="17" y="20" width="6" height="5" rx="1" fill="white" /></svg
+          >Tools</a
+        >
+        <div class="links">
+          <a href="../index.html">Tất cả</a
+          ><a href="../doodle-qr/index.html">Doodle QR</a
+          ><a aria-current="page" href="../img2ascii/index.html">Img2Ascii</a>
+        </div>
+        <div class="language">
+          <button type="button" value="vi" lang="vi" title="Tiếng Việt">
+            VI</button
+          ><button type="button" value="en" lang="en" title="English">
+            EN
+          </button>
+        </div>
+      </nav>
+    </header>
+    <style>
+      h1 {
+        font-size: clamp(44px, 6vw, 62px);
+      }
+      main > p {
+        margin: 10px 0 28px;
+      }
+      .board {
+        display: grid;
+        grid-template-columns: 310px minmax(0, 1fr);
+        gap: 26px;
+        align-items: start;
+      }
+      .card {
+        padding: 22px;
+        border-radius: 20px;
+        min-width: 0;
+      }
+      label,
+      .label {
+        font-weight: 700;
+        font-size: 14px;
+      }
+      button,
+      select,
+      .drop {
+        border: 2px solid #211f3b;
+        border-radius: 12px;
+        background: white;
+        padding: 11px;
+        font-size: 14px;
+        font-weight: bold;
+        transition: transform 0.15s;
+      }
+      button {
+        box-shadow: 2px 3px #211f3b;
+      }
+      button:active {
+        box-shadow: none;
+        transform: translate(2px, 2px);
+      }
+      button:hover,
+      .drop:hover,
+      .over {
+        background: #eeeaff;
+      }
+      .drop {
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        align-items: center;
+        border: 2px dashed #977af3;
+        background: #f7f5ff;
+        padding: 16px 8px;
+        overflow-wrap: anywhere;
+      }
+      #thumbnail {
+        width: 80px;
+        height: 66px;
+        object-fit: contain;
+      }
+      .drop:focus-within {
+        outline: 3px solid #7150ed;
+      }
+      #file {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+      }
+      small,
+      #message {
+        color: #65617c;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .controls {
+        display: grid;
+        gap: 19px;
+      }
+      select {
+        width: 100%;
+        margin-top: 8px;
+        border: 1px solid #aaa5bb;
+        font-weight: 400;
+      }
+      input {
+        accent-color: #6843eb;
+        cursor: pointer;
+      }
+      input[type="range"] {
+        width: 100%;
+        margin: 12px 0 0;
+      }
+      output {
+        color: #6036ca;
+        font-size: 14px;
+        font-weight: bold;
+      }
+      #reset {
+        border: 0;
+        box-shadow: none;
+        color: #6442c1;
+        padding: 4px;
+        background: none;
+      }
+      .stage {
+        padding: 0;
+        overflow: hidden;
+      }
+      .toolbar {
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      #paper {
+        min-height: 370px;
+        max-height: 65vh;
+        overflow: auto;
+        background: #252343;
+        display: flex;
+        align-items: safe center;
+        justify-content: center;
+      }
+      #result {
+        display: block;
+        width: 100%;
+        height: auto;
+        flex: none;
+      }
+      .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 18px 20px 10px;
+      }
+      .actions button {
+        flex: 1;
+        white-space: nowrap;
+      }
+      #copy {
+        background: #6843e7;
+        color: white;
+      }
+      #png {
+        background: #bcf695;
+      }
+      #message {
+        padding: 4px 20px 16px;
+        overflow-wrap: anywhere;
+      }
+      #message.error {
+        color: #b22d37;
+      }
+      @media (max-width: 800px) {
+        .board {
+          grid-template-columns: 1fr;
+        }
+        .controls {
+          grid-template-columns: 1fr 1fr;
+          gap: 16px;
+        }
+        .drop,
+        .wide {
+          grid-column: 1/-1;
+        }
+        #paper {
+          min-height: 190px;
+        }
+        .card.controls {
+          padding: 16px;
+        }
+        .actions {
+          gap: 8px;
+          padding: 14px 12px;
+        }
+        .actions button {
+          font-size: 13px;
+          padding: 10px 5px;
+        }
+        .toolbar {
+          padding: 14px;
+        }
+        .line {
+          gap: 5px;
+        }
+        #thumbnail {
+          height: 44px;
+        }
+      }
+    </style>
+    <main>
+      <h1>Img<em>2Ascii</em></h1>
+      <p>
+        Biến ảnh thành tranh ký tự. Ảnh được xử lý ngay trên thiết bị của bạn.
+      </p>
+      <div class="board">
+        <div class="controls card">
+          <label class="drop" id="drop"
+            ><input
+              type="file"
+              id="file"
+              accept="image/png,image/jpeg,image/webp,image/gif"
+            /><canvas id="thumbnail" width="160" height="132"></canvas>Thả ảnh
+            hoặc chọn tệp<small
+              >PNG, JPG, WebP, GIF · Tối đa 20 MB</small
+            ></label
+          >
+          <div class="wide line">
+            <span class="label">Thông số</span
+            ><button id="reset">Đặt lại</button>
+          </div>
+          <label
+            ><span class="line">Số cột <output id="columns"></output></span
+            ><input type="range" id="width" min="20" max="240" value="90"
+          /></label>
+          <label
+            ><span class="line">Tương phản <output id="level"></output></span
+            ><input type="range" id="contrast" min="30" max="220" value="110"
+          /></label>
+          <label class="wide"
+            >Bộ ký tự<select id="chars">
+              <option value=" .:-=+*#%@">Cổ điển · .:-=+*#%@</option>
+              <option value=" .,:;i1tfLCG08@">Chi tiết · i1tfLCG08@</option>
+              <option value=" ░▒▓█">Khối · ░▒▓█</option>
+              <option value=" 01">Nhị phân · 01</option>
+              <option value="custom">Tự nhập</option>
+            </select></label
+          >
+          <label class="wide" id="customRow" hidden
+            >Ký tự từ thưa đến dày<input
+              id="custom"
+              maxlength="64"
+              value=" .oO@"
+              style="
+                margin-top: 6px;
+                width: 100%;
+                padding: 9px;
+                font-family: monospace;
+              "
+          /></label>
+          <label
+            >Màu chữ<select id="color">
+              <option value="#baf9b3">Bạc hà</option>
+              <option value="#ffffff">Trắng</option>
+              <option value="#ffe383">Vàng</option>
+              <option value="#211f3b">Đen trên trắng</option>
+              <option value="original">Theo ảnh</option>
+            </select></label
+          >
+          <label><input type="checkbox" id="invert" /> Đảo sáng tối</label>
+        </div>
+        <div class="card stage">
+          <div class="toolbar">
+            <strong>Bản xem trước</strong><small id="dimensions"></small>
+          </div>
+          <div id="paper">
+            <canvas id="result" role="img" aria-label="Tranh ký tự"></canvas>
+          </div>
+          <div class="actions">
+            <button id="copy">Sao chép</button
+            ><button id="txt">↓ Tải TXT</button
+            ><button id="png">↓ Tải PNG</button>
+          </div>
+          <p id="message" role="status"></p>
+          <textarea
+            hidden
+            readonly
+            id="manual"
+            aria-label="Văn bản ASCII"
+            style="width: 100%; height: 160px; white-space: pre"
+          ></textarea>
+        </div>
+      </div>
+    </main>
+    <footer class="line">
+      <strong>Tools</strong
+      ><span>Dữ liệu được xử lý trên thiết bị của bạn.</span>
+    </footer>
+    <script src="../language.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
