@@ -7,20 +7,6 @@
     * {
       box-sizing: border-box;
     }
-    body {
-      margin: 0;
-      color: #20203d;
-      background:
-        radial-gradient(#dedaec 1px, transparent 1.3px) 0 0/21px 21px,
-        #f8f7ff;
-      font:
-        16px Arial,
-        sans-serif;
-      display: grid;
-      place-items: center;
-      min-height: 100svh;
-      padding: 30px 18px;
-    }
     main {
       width: min(100%, 910px);
       display: grid;
@@ -47,8 +33,8 @@
       font-size: 14px;
     }
     input,
-    button,
-    a {
+    main button,
+    main a {
       font: inherit;
       display: block;
       width: 100%;
@@ -61,24 +47,24 @@
     input {
       margin: 9px 0 14px;
     }
-    button,
-    a {
+    main button,
+    main a {
       text-align: center;
       text-decoration: none;
       cursor: pointer;
       font-weight: bold;
       box-shadow: 3px 4px #24213b;
     }
-    button {
+    main button {
       background: #6743e5;
       color: white;
     }
-    button:active,
-    a:active {
+    main button:active,
+    main a:active {
       transform: translate(2px, 3px);
       box-shadow: none;
     }
-    button:disabled {
+    main button:disabled {
       opacity: 0.6;
       cursor: wait;
     }
@@ -96,7 +82,7 @@
       height: auto;
       aspect-ratio: 1;
     }
-    a {
+    main a {
       background: #c9fa98;
       margin: 0 auto 6px;
       width: 94%;
@@ -197,20 +183,18 @@
       main {
         gap: 16px;
       }
-      body {
-        padding: 18px 14px;
-      }
+
     }
     #replay{background:transparent;color:#6240ca;box-shadow:none;border:0;font-size:14px;width:auto;margin:6px auto 0;padding:8px 14px}
     #replay:hover{background:#f2edff}
     @media(prefers-reduced-motion:no-preference){
-      #choices button,#gen,a{transition:transform .16s ease,background .2s ease}
-      #choices button:hover,#gen:hover,a:hover{transform:translateY(-2px)}
+      #choices button,#gen,main a{transition:transform .16s ease,background .2s ease}
+      #choices button:hover,#gen:hover,main a:hover{transform:translateY(-2px)}
       #choices button[aria-pressed="true"] svg{animation:bounce .38s ease-out}
       @keyframes bounce{0%{transform:scale(.75) rotate(-14deg)}55%{transform:scale(1.12) rotate(6deg)}100%{transform:none}}
     }
-  </style><link rel="stylesheet" href="../base.css"><style>body{display:block}main{margin:0 auto;width:min(910px,92%);padding:55px 0}nav a,footer a{display:inline;width:auto;box-shadow:none;border:0;background:none;padding:0;margin:0;font:inherit}nav a:active,footer a:active{transform:none}nav a,footer a{border-radius:0} main p{margin:14px 0 28px} main h1{font-size:clamp(42px,6vw,69px)}main em{font-style:italic}nav a.brand{display:flex}nav .links a{display:block}main a{color:#20203d}@media(max-width:740px){main{max-width:410px;padding:28px 0}}</style>
-  <header><nav><a class="brand" href="../index.html"><svg viewBox="0 0 40 40" fill="none" stroke="#211f3b" stroke-width="2.4"><rect x="2" y="2" width="36" height="36" rx="11" fill="#7757ff"/><path d="M9 16h22v13H9z" fill="#ffdf73"/><path d="M15 16v-5h10v5M9 21h22"/><rect x="17" y="20" width="6" height="5" rx="1" fill="white"/></svg>Tools</a><div class="links"><a  href="../index.html">Tất cả</a><a aria-current="page" href="../doodle-qr/index.html">Doodle QR</a><a  href="../img2ascii/index.html">Img2Ascii</a></div><div class="language"><button type="button" value="vi" lang="vi" title="Tiếng Việt">VI</button><button type="button" value="en" lang="en" title="English">EN</button></div></nav></header><main>
+  </style><link rel="stylesheet" href="../base.css"><style>body{display:block}main{margin:0 auto;width:min(910px,92%);padding:55px 0}main p{margin:14px 0 28px} main h1{font-size:clamp(42px,6vw,69px)}main em{font-style:italic}main a{color:#20203d}@media(max-width:740px){main{max-width:410px;padding:28px 0}}</style>
+  <body><script src="../header.js"></script><main>
     <form>
       <b>✦ QR STUDIO · V2</b>
       <h1>Doodle <em>QR</em></h1>
@@ -13280,7 +13264,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
     setupGallery();label(button,"Tạo QR ✦");label(msg,"Đang tải công cụ…");languageQR();
     generate("https://example.com/", true);
   </script>
-</html>
+</body></html>
 
 
 
